@@ -1,0 +1,36 @@
+MCD – Base de données iran
+===========================
+
+Diagramme textuel (rectangles alignés horizontalement + cardinalités)
+---------------------------------------------------------------------
+
++------------------------+        +------------------------+        +------------------------+
+|      CATEGORIE         |        |       ARTICLE          |        |        ADMIN           |
++------------------------+        +------------------------+        +------------------------+
+| id (PK)                |        | id (PK)                |        | id (PK)                |
+| nom                    |        | titre                  |        | nom                    |
+| slug (U)               |        | slug (U)               |        | email (U)              |
+| description            |(1)  (N)| resume                 |        | password               |
+| created_at             |--------| contenu                |        | created_at             |
+|                        |        | image                  |        |                        |
+|                        |        | image_alt              |        |                        |
+|                        |        | meta_title             |        |                        |
+|                        |        | meta_description       |        |                        |
+|                        |        | meta_keywords          |        |                        |
+|                        |        | statut                 |        |                        |
+|                        |        | created_at             |        |                        |
+|                        |        | updated_at             |        |                        |
+|                        |        | categorie_id (FK)      |        |                        |
++------------------------+        +------------------------+        +------------------------+
+
+
+                 (1)                                      (N)
+ CATEGORIE  ------------------------------  ARTICLE
+
+
+Lecture des cardinalités
+------------------------
+- Entre CATEGORIE et ARTICLE :
+  CATEGORIE (1) —— (N) ARTICLE
+  • 1 catégorie peut être liée à plusieurs articles.
+  • 1 article appartient au plus à 1 catégorie (via categorie_id, éventuellement NULL).

@@ -1,0 +1,20 @@
+iran-news/
+│
+├── public/               ← fichiers accessibles via navigateur
+│   ├── index.php         ← page d’accueil (front office)
+│   ├── article.php       ← page article (front office)
+│   ├── header.php        ← header commun
+│   └── assets/
+│       ├── css/
+│       │   └── bootstrap.min.css   ← Bootstrap CSS local
+│       └── js/
+│           └── bootstrap.bundle.min.js  ← Bootstrap JS + Popper
+│
+├── admin/                ← backoffice
+│   ├── index.php         ← dashboard admin
+│   └── login.php         ← login admin
+│
+├── config/
+│   └── database.php      ← connexion MySQL PDO
+│
+└── .htaccess             ← rewriting URL (optionnel)
